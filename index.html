@@ -1,2008 +1,302 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184504243491630"
-     crossorigin="anonymous"></script>
+<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>CIVILLINE | Latest News</title>
-
-<meta name="description"
-      content="CIVILLINE - Latest local news, public problems and protest news.">
-
-<meta property="og:site_name" content="CIVILLINE">
-<meta property="og:title" content="CIVILLINE | Latest News">
-<meta property="og:description"
-      content="Latest local news, public problems and protest news from CIVILLINE.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://civilline.online/">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CIVILLINE | Latest News">
-<meta name="twitter:description"
-      content="Latest local news, public problems and protest news from CIVILLINE.">
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SK Construction - Labour Attendance</title>
 <style>
-
-/* =====================================================
-   GLOBAL
-===================================================== */
-
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:#f4f6f8;
-  color:#111827;
-}
-
-
-/* =====================================================
-   HEADER
-===================================================== */
-
-header{
-  position:sticky;
-  top:0;
-  z-index:1000;
-  background:#111827;
-  color:white;
-  padding:14px 20px;
-  box-shadow:0 2px 8px rgba(0,0,0,.2);
-}
-
-.header-inner{
-  max-width:1200px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-
-.logo{
-  font-size:26px;
-  font-weight:800;
-  letter-spacing:1px;
-}
-
-.tagline{
-  font-size:12px;
-  color:#cbd5e1;
-  margin-top:3px;
-}
-
-.search-box{
-  width:280px;
-}
-
-.search-box input{
-  width:100%;
-  padding:10px 14px;
-  border:none;
-  outline:none;
-  border-radius:8px;
-  font-size:14px;
-}
-
-
-/* =====================================================
-   BREAKING NEWS
-===================================================== */
-
-.breaking{
-  background:#dc2626;
-  color:white;
-  height:42px;
-  display:flex;
-  align-items:center;
-  overflow:hidden;
-}
-
-.breaking-title{
-  background:#991b1b;
-  height:100%;
-  display:flex;
-  align-items:center;
-  padding:0 18px;
-  font-weight:bold;
-  font-size:13px;
-  z-index:2;
-  white-space:nowrap;
-}
-
-.breaking-window{
-  overflow:hidden;
-  flex:1;
-}
-
-.breaking-track{
-  display:flex;
-  width:max-content;
-  animation:breakingMove 35s linear infinite;
-}
-
-.breaking-item{
-  display:flex;
-  align-items:center;
-  white-space:nowrap;
-  margin-right:45px;
-  font-size:14px;
-  cursor:pointer;
-}
-
-.breaking-dot{
-  width:7px;
-  height:7px;
-  background:white;
-  border-radius:50%;
-  margin-right:8px;
-}
-
-@keyframes breakingMove{
-
-  0%{
-    transform:translateX(100%);
-  }
-
-  100%{
-    transform:translateX(-100%);
-  }
-
-}
-
-
-/* =====================================================
-   MAIN
-===================================================== */
-
-.container{
-  max-width:1200px;
-  margin:25px auto;
-  padding:0 20px;
-}
-
-
-/* =====================================================
-   CATEGORY BUTTONS
-===================================================== */
-
-.categories{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-bottom:20px;
-}
-
-.category-btn{
-  border:1px solid #d1d5db;
-  background:white;
-  padding:9px 15px;
-  border-radius:20px;
-  cursor:pointer;
-  font-size:13px;
-}
-
-.category-btn:hover{
-  background:#f3f4f6;
-}
-
-.category-btn.active{
-  background:#111827;
-  color:white;
-  border-color:#111827;
-}
-
-
-/* =====================================================
-   NEWS GRID
-===================================================== */
-
-.news-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-}
-
-.news-card{
-  background:white;
-  border-radius:12px;
-  overflow:hidden;
-  box-shadow:0 2px 8px rgba(0,0,0,.08);
-  transition:.2s;
-}
-
-.news-card:hover{
-  transform:translateY(-3px);
-  box-shadow:0 5px 16px rgba(0,0,0,.12);
-}
-
-.news-image{
-  width:100%;
-  height:210px;
-  object-fit:cover;
-  background:#e5e7eb;
-  cursor:pointer;
-}
-
-.news-content{
-  padding:16px;
-}
-
-.news-category{
-  display:inline-block;
-  font-size:11px;
-  font-weight:bold;
-  color:#2563eb;
-  text-transform:uppercase;
-  margin-bottom:8px;
-}
-
-.news-title{
-  font-size:18px;
-  line-height:1.35;
-  margin-bottom:8px;
-  color:#111827;
-  cursor:pointer;
-}
-
-.news-title:hover{
-  color:#2563eb;
-}
-
-.news-excerpt{
-  color:#6b7280;
-  font-size:13px;
-  line-height:1.5;
-  cursor:pointer;
-}
-
-.news-meta{
-  margin-top:12px;
-  font-size:11px;
-  color:#9ca3af;
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-}
-
-
-/* =====================================================
-   NEWS ACTIONS
-===================================================== */
-
-.news-actions{
-  margin-top:14px;
-  display:flex;
-  gap:8px;
-}
-
-.read-btn{
-  flex:1;
-  border:none;
-  background:#111827;
-  color:white;
-  padding:9px 10px;
-  border-radius:7px;
-  cursor:pointer;
-  font-size:12px;
-  font-weight:bold;
-}
-
-.read-btn:hover{
-  background:#374151;
-}
-
-.share-btn{
-  border:1px solid #d1d5db;
-  background:white;
-  color:#111827;
-  padding:9px 13px;
-  border-radius:7px;
-  cursor:pointer;
-  font-size:12px;
-  font-weight:bold;
-}
-
-.share-btn:hover{
-  background:#f3f4f6;
-}
-
-
-/* =====================================================
-   LOADING / EMPTY
-===================================================== */
-
-.empty{
-  grid-column:1/-1;
-  background:white;
-  padding:40px;
-  text-align:center;
-  border-radius:10px;
-  color:#6b7280;
-}
-
-.loading{
-  grid-column:1/-1;
-  text-align:center;
-  padding:50px;
-  color:#6b7280;
-}
-
-
-/* =====================================================
-   MODAL
-===================================================== */
-
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.7);
-  z-index:3000;
-  overflow-y:auto;
-  padding:30px 15px;
-}
-
-.modal-box{
-  max-width:850px;
-  margin:auto;
-  background:white;
-  border-radius:14px;
-  overflow:hidden;
-  position:relative;
-}
-
-.modal-close{
-  position:absolute;
-  top:12px;
-  right:15px;
-  width:36px;
-  height:36px;
-  border:none;
-  border-radius:50%;
-  background:rgba(0,0,0,.65);
-  color:white;
-  font-size:22px;
-  cursor:pointer;
-  z-index:5;
-}
-
-.modal-image{
-  width:100%;
-  max-height:450px;
-  object-fit:cover;
-  background:#e5e7eb;
-}
-
-.modal-content{
-  padding:25px;
-}
-
-.modal-category{
-  font-size:12px;
-  color:#2563eb;
-  font-weight:bold;
-  text-transform:uppercase;
-  margin-bottom:8px;
-}
-
-.modal-title{
-  font-size:30px;
-  line-height:1.2;
-  margin-bottom:12px;
-}
-
-.modal-meta{
-  font-size:12px;
-  color:#6b7280;
-  margin-bottom:20px;
-}
-
-.modal-body{
-  font-size:15px;
-  line-height:1.7;
-  color:#374151;
-  white-space:pre-line;
-}
-
-
-/* =====================================================
-   AUTHORITY RESPONSE
-===================================================== */
-
-.authority{
-  margin-top:20px;
-  padding:15px;
-  background:#f3f4f6;
-  border-left:4px solid #2563eb;
-  border-radius:6px;
-}
-
-.authority-title{
-  font-weight:bold;
-  margin-bottom:5px;
-}
-
-
-/* =====================================================
-   MODAL SHARE
-===================================================== */
-
-.modal-actions{
-  display:flex;
-  gap:10px;
-  margin-top:22px;
-}
-
-.modal-share-btn{
-  flex:1;
-  border:none;
-  background:#2563eb;
-  color:white;
-  padding:12px;
-  border-radius:8px;
-  font-size:14px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.modal-share-btn:hover{
-  background:#1d4ed8;
-}
-
-.modal-copy-btn{
-  flex:1;
-  border:1px solid #d1d5db;
-  background:white;
-  color:#111827;
-  padding:12px;
-  border-radius:8px;
-  font-size:14px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.modal-copy-btn:hover{
-  background:#f3f4f6;
-}
-
-
-/* =====================================================
-   FOOTER
-===================================================== */
-
-footer{
-  background:#111827;
-  color:#cbd5e1;
-  margin-top:40px;
-  padding:25px 20px;
-  text-align:center;
-  font-size:12px;
-}
-
-.footer-title{
-  color:white;
-  font-size:18px;
-  font-weight:bold;
-  margin-bottom:6px;
-}
-
-.footer-disclosure{
-  margin-top:8px;
-  color:#94a3b8;
-}
-
-
-/* =====================================================
-   MOBILE
-===================================================== */
-
-@media(max-width:850px){
-
-  .header-inner{
-    flex-direction:column;
-    align-items:stretch;
-  }
-
-  .search-box{
-    width:100%;
-  }
-
-  .news-grid{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-}
-
-
-@media(max-width:600px){
-
-  header{
-    padding:12px 15px;
-  }
-
-  .logo{
-    font-size:23px;
-  }
-
-  .container{
-    padding:0 12px;
-    margin-top:18px;
-  }
-
-  .news-grid{
-    grid-template-columns:1fr;
-  }
-
-  .news-image{
-    height:220px;
-  }
-
-  .breaking-title{
-    padding:0 10px;
-    font-size:11px;
-  }
-
-  .breaking-item{
-    font-size:12px;
-  }
-
-  .modal{
-    padding:10px;
-  }
-
-  .modal-content{
-    padding:18px;
-  }
-
-  .modal-title{
-    font-size:24px;
-  }
-
-  .modal-actions{
-    flex-direction:column;
-  }
-
-}
-
+:root{color-scheme:light;--navy:#17324d;--blue:#1769aa;--bg:#f3f6fa;--line:#dce4ed;--green:#16834a;--amber:#b86e00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#17212b}
+header{background:var(--navy);color:white;padding:20px 16px}
+header h1{font-size:21px;margin:0 0 5px} header p{margin:0;font-size:13px;color:#d6e3ef}
+main{max-width:1100px;margin:18px auto;padding:0 12px 30px}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:14px;box-shadow:0 2px 8px #19324a0a}
+.topgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+label{display:block;font-size:12px;font-weight:700;color:#526273;margin-bottom:6px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cbd5df;border-radius:8px;font:inherit;font-size:14px;background:white;color:#17212b}
+input:focus,textarea:focus,select:focus{outline:2px solid #b7d9f5;border-color:var(--blue)}
+input:disabled{background:#f1f3f5;color:#8b98a5}
+textarea{min-height:90px;resize:vertical}
+h2{font-size:16px;margin:0 0 4px}
+.sub{font-size:12px;color:#68798a;margin:0 0 12px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;margin-right:6px;vertical-align:middle}
+.b-in{background:#e3f4ea;color:var(--green)}.b-out{background:#fdf0dc;color:var(--amber)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{border:0;border-radius:8px;padding:11px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.primary{background:var(--blue);color:white}.green{background:var(--green);color:white}.light{background:#eaf0f6;color:#20364b}.danger{background:#fff0f0;color:#a32929}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th{background:#eef3f8;color:#405367;text-align:left;font-size:12px;padding:10px}
+td{padding:7px;border-bottom:1px solid var(--line);vertical-align:middle}
+td input{min-width:85px;padding:9px}
+td .name{min-width:150px}
+.num{font-size:13px;color:#667788;text-align:center;width:36px}
+.nm{font-size:14px;font-weight:700;min-width:150px}
+.note{font-size:12px;color:#68798a;line-height:1.5}
+.photo{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+.photo-row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.photo img{display:none;width:150px;height:110px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.photo img.show{display:block}
+.photo input[type=file]{display:none}
+.photo .btns{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.summary{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#45586b}
+.summary strong{color:#17212b}
+#status{font-size:13px;color:var(--green);margin-top:8px;min-height:16px}
+@media(max-width:650px){.topgrid{grid-template-columns:1fr 1fr}header h1{font-size:19px}.panel{padding:12px}}
+@media(max-width:390px){.topgrid{grid-template-columns:1fr}}
+@media print{header{background:white;color:black;padding:8px 0}header p{color:#333}body{background:white}.panel{box-shadow:none;border:1px solid #bbb;break-inside:avoid}.actions,.note,.photo .btns,#sendpanel,.sendbar{display:none}main{margin:0;max-width:none;padding:0}input,select,textarea{border:0;padding:3px}}
 </style>
 </head>
-
-
 <body>
-
-
-<!-- =====================================================
-     HEADER
-===================================================== -->
-
 <header>
-
-  <div class="header-inner">
-
-    <div>
-
-      <div class="logo">
-        CIVILLINE
-      </div>
-
-      <div class="tagline">
-        Local News • Public Problems • Protest
-      </div>
-
-    </div>
-
-
-    <div class="search-box">
-
-      <input
-        type="text"
-        id="searchInput"
-        placeholder="Search news..."
-        oninput="filterNews()"
-      >
-
-    </div>
-
-  </div>
-
+  <h1>SK CONSTRUCTION</h1>
+  <p>Daily Labour Attendance &amp; Work Report</p>
 </header>
-
-
-<!-- =====================================================
-     BREAKING NEWS
-===================================================== -->
-
-<div class="breaking">
-
-  <div class="breaking-title">
-    BREAKING
-  </div>
-
-  <div class="breaking-window">
-
-    <div
-      id="breakingTrack"
-      class="breaking-track"
-    >
-
-      <div class="breaking-item">
-
-        <span class="breaking-dot"></span>
-
-        Loading latest news...
-
-      </div>
-
+<main>
+  <section class="panel">
+    <div class="topgrid">
+      <div><label for="site">SITE / PROJECT</label><input id="site" placeholder="Enter site name"></div>
+      <div><label for="date">DATE</label><input id="date" type="date"></div>
+      <div><label for="supervisor">SUPERVISOR</label><input id="supervisor" placeholder="Supervisor name"></div>
     </div>
+  </section>
 
-  </div>
-
-</div>
-
-
-<!-- =====================================================
-     MAIN
-===================================================== -->
-
-<main class="container">
-
-
-  <!-- CATEGORY FILTER -->
-
-  <div class="categories">
-
-    <button
-      class="category-btn active"
-      onclick="setCategory('All',this)"
-    >
-      All
-    </button>
-
-
-    <button
-      class="category-btn"
-      onclick="setCategory('Common News',this)"
-    >
-      Common News
-    </button>
-
-
-    <button
-      class="category-btn"
-      onclick="setCategory('Protest',this)"
-    >
-      Protest
-    </button>
-
-
-    <button
-      class="category-btn"
-      onclick="setCategory('Public Problem',this)"
-    >
-      Public Problem
-    </button>
-
-  </div>
-
-
-  <!-- NEWS GRID -->
-
-  <div
-    id="newsGrid"
-    class="news-grid"
-  >
-
-    <div class="loading">
-      Loading latest news...
+  <section class="panel">
+    <h2><span class="badge b-in">STEP 1</span>In-time entry</h2>
+    <p class="sub">Add labour, mark attendance and in time. Then take the in-time photo.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>#</th><th>Labour name</th><th>Attendance</th><th>In time</th><th>Remark</th><th></th></tr></thead>
+        <tbody id="inRows"></tbody>
+      </table>
     </div>
-
-  </div>
-
-</main>
-
-
-<!-- =====================================================
-     NEWS MODAL
-===================================================== -->
-
-<div
-  id="newsModal"
-  class="modal"
-  onclick="closeOutside(event)"
->
-
-  <div class="modal-box">
-
-
-    <button
-      class="modal-close"
-      onclick="closeModal()"
-    >
-      ×
-    </button>
-
-
-    <img
-      id="modalImage"
-      class="modal-image"
-      src=""
-      alt="News image"
-    >
-
-
-    <div class="modal-content">
-
-
-      <div
-        id="modalCategory"
-        class="modal-category"
-      ></div>
-
-
-      <h1
-        id="modalTitle"
-        class="modal-title"
-      ></h1>
-
-
-      <div
-        id="modalMeta"
-        class="modal-meta"
-      ></div>
-
-
-      <div
-        id="modalBody"
-        class="modal-body"
-      ></div>
-
-
-      <!-- AUTHORITY RESPONSE -->
-
-      <div
-        id="authorityBox"
-        class="authority"
-        style="display:none"
-      >
-
-        <div class="authority-title">
-          Authority Response
+    <div class="actions">
+      <button class="light" type="button" onclick="addRow()">+ Add labour</button>
+      <button class="light" type="button" onclick="addFive()">+ Add 5 rows</button>
+      <button class="light" type="button" onclick="fillNow('inT')">Set in time = now (all present)</button>
+    </div>
+    <div class="photo">
+      <label>IN-TIME PHOTO</label>
+      <div class="photo-row">
+        <img id="inImg" alt="In-time photo">
+        <div class="btns">
+          <button class="primary" type="button" onclick="document.getElementById('inFile').click()">📷 Add in-time photo</button>
+          <button class="danger" type="button" id="inRm" style="display:none" onclick="removePhoto('in')">Remove photo</button>
+          <input id="inFile" type="file" accept="image/*" capture="environment">
         </div>
-
-        <div id="modalAuthority"></div>
-
       </div>
-
-
-      <!-- SHARE -->
-
-      <div class="modal-actions">
-
-        <button
-          class="modal-share-btn"
-          onclick="shareCurrentNews()"
-        >
-          📤 Share News
-        </button>
-
-
-        <button
-          class="modal-copy-btn"
-          onclick="copyCurrentNewsLink()"
-        >
-          🔗 Copy Link
-        </button>
-
-      </div>
-
     </div>
+    <div class="actions sendbar">
+      <button class="green" type="button" onclick="sendWhatsApp('in')">Send IN-TIME report on WhatsApp</button>
+    </div>
+  </section>
 
-  </div>
+  <section class="panel">
+    <h2><span class="badge b-out">STEP 2</span>Out-time entry</h2>
+    <p class="sub">Labour names come from Step 1. Add out time for each, then take the out-time photo.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>#</th><th>Labour name</th><th>Attendance</th><th>Out time</th></tr></thead>
+        <tbody id="outRows"></tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button class="light" type="button" onclick="fillNow('outT')">Set out time = now (all present)</button>
+    </div>
+    <div class="photo">
+      <label>OUT-TIME PHOTO</label>
+      <div class="photo-row">
+        <img id="outImg" alt="Out-time photo">
+        <div class="btns">
+          <button class="primary" type="button" onclick="document.getElementById('outFile').click()">📷 Add out-time photo</button>
+          <button class="danger" type="button" id="outRm" style="display:none" onclick="removePhoto('out')">Remove photo</button>
+          <input id="outFile" type="file" accept="image/*" capture="environment">
+        </div>
+      </div>
+    </div>
+    <div class="photo">
+      <label for="work">WORK DONE (whole site, whole day)</label>
+      <textarea id="work" aria-label="Work done" placeholder="E.g. Slab shuttering 2nd floor, 40 sq m plastering, 12 bags cement used"></textarea>
+    </div>
+    <div class="actions sendbar">
+      <button class="green" type="button" onclick="sendWhatsApp('out')">Send OUT-TIME report on WhatsApp</button>
+    </div>
+  </section>
 
-</div>
+  <section class="panel">
+    <div class="summary">
+      <span>Total labour: <strong id="total">0</strong></span>
+      <span>Present: <strong id="present">0</strong></span>
+      <span>Half day: <strong id="half">0</strong></span>
+      <span>Absent: <strong id="absent">0</strong></span>
+    </div>
+  </section>
 
-
-<!-- =====================================================
-     FOOTER
-===================================================== -->
-
-<footer>
-
-  <div class="footer-title">
-    CIVILLINE
-  </div>
-
-  <div>
-    Local News • Public Problems • Protest
-  </div>
-
-  <div class="footer-disclosure">
-    © 2026 CIVILLINE. All rights reserved.
-  </div>
-
-</footer>
-
-
+  <section class="panel" id="sendpanel">
+    <h2>WhatsApp settings</h2>
+    <div class="topgrid" style="margin-top:12px">
+      <div><label for="phone">WHATSAPP NUMBER (with country code)</label><input id="phone" inputmode="numeric" placeholder="e.g. 919876543210" value="919975304937"></div>
+      <div><label for="message">ADDITIONAL NOTE (optional)</label><input id="message" placeholder="Any extra message"></div>
+    </div>
+    <div class="actions">
+      <button class="primary" type="button" onclick="copyReport('in')">Copy in-time report</button>
+      <button class="primary" type="button" onclick="copyReport('out')">Copy out-time report</button>
+      <button class="light" type="button" onclick="window.print()">Print sheet</button>
+      <button class="danger" type="button" onclick="clearSheet()">Clear all entries</button>
+    </div>
+    <div id="status" aria-live="polite"></div>
+    <p class="note">Two separate messages: send the in-time report (with in-time photo) in the morning and the out-time report (with out-time photo and work done) in the evening. Privacy: this page does not save entries or send them to a server. With a photo added, your phone’s share sheet opens so you can pick WhatsApp and the contact; the text and photo go together. Without a photo, or if sharing is not supported, WhatsApp opens directly to the number above with the text, and the photo must be attached manually.</p>
+  </section>
+</main>
 <script>
+const inBody=document.getElementById('inRows'), outBody=document.getElementById('outRows');
+const dateInput=document.getElementById('date');
+const status=m=>document.getElementById('status').textContent=m;
+dateInput.value=new Date().toLocaleDateString('en-CA');
+let labour=[];
+const photos={in:null,out:null}; // {blob,dataUrl}
 
-/* =====================================================
-   SUPABASE CONFIGURATION
-===================================================== */
+function newPerson(){return {name:'',att:'Present',inT:'',outT:'',remark:''}}
+function addRow(){labour.push(newPerson());render()}
+function addFive(){for(let i=0;i<5;i++)labour.push(newPerson());render()}
+function removeRow(i){labour.splice(i,1);render()}
 
-const SUPABASE_URL =
-  "https://aoicywtjwvqzzhmxkxvs.supabase.co";
+function render(){
+  inBody.innerHTML='';outBody.innerHTML='';
+  labour.forEach((p,i)=>{
+    const a=document.createElement('tr');
+    a.innerHTML=`<td class="num">${i+1}</td>
+    <td><input class="name" aria-label="Labour name" placeholder="Labour name"></td>
+    <td><select aria-label="Attendance"><option>Present</option><option>Half Day</option><option>Absent</option></select></td>
+    <td><input type="time" aria-label="In time"></td>
+    <td><input aria-label="Remark" placeholder="Remark"></td>
+    <td><button class="danger" type="button" aria-label="Remove row">×</button></td>`;
+    const [n,t,r]=a.querySelectorAll('input'), s=a.querySelector('select');
+    n.value=p.name;s.value=p.att;t.value=p.inT;r.value=p.remark;
+    n.oninput=()=>{p.name=n.value;const c=outBody.rows[i]?.querySelector('.nm');if(c)c.textContent=p.name||'(no name)'};
+    t.oninput=()=>p.inT=t.value;
+    r.oninput=()=>p.remark=r.value;
+    s.onchange=()=>{p.att=s.value;syncOutRow(i);summary()};
+    a.querySelector('button').onclick=()=>removeRow(i);
+    inBody.appendChild(a);
 
-const SUPABASE_KEY =
-  "sb_publishable_8oZE-6157A8F7sRZEWCrhw_8OQ4yz0W";
-
-
-const db =
-  window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-
-
-/* =====================================================
-   GLOBAL VARIABLES
-===================================================== */
-
-let allNews = [];
-
-let currentCategory = "All";
-
-let currentNews = null;
-
-
-/* =====================================================
-   LOAD NEWS
-===================================================== */
-
-async function loadNews(){
-
-  const grid =
-    document.getElementById(
-      "newsGrid"
-    );
-
-
-  grid.innerHTML =
-    '<div class="loading">Loading latest news...</div>';
-
-
-  const {
-    data,
-    error
-  } = await db
-    .from("news")
-    .select(`
-      id,
-      title,
-      category,
-      location,
-      excerpt,
-      content,
-      authority_response,
-      status,
-      image_url,
-      created_at
-    `)
-    .eq(
-      "published",
-      true
-    )
-    .order(
-      "created_at",
-      {
-        ascending:false
-      }
-    );
-
-
-  if(error){
-
-    console.error(
-      "Supabase error:",
-      error
-    );
-
-
-    grid.innerHTML = `
-      <div class="empty">
-
-        Unable to load news.
-
-        <br><br>
-
-        Please try again later.
-
-      </div>
-    `;
-
-    return;
-
-  }
-
-
-  allNews =
-    data || [];
-
-
-  updateBreakingNews();
-
-  renderNews();
-
-  openNewsFromURL();
-
-}
-
-
-/* =====================================================
-   BREAKING NEWS
-===================================================== */
-
-function updateBreakingNews(){
-
-  const track =
-    document.getElementById(
-      "breakingTrack"
-    );
-
-
-  if(!allNews.length){
-
-    track.innerHTML = `
-      <div class="breaking-item">
-
-        <span class="breaking-dot"></span>
-
-        No breaking news available
-
-      </div>
-    `;
-
-    return;
-
-  }
-
-
-  const latest =
-    allNews.slice(
-      0,
-      10
-    );
-
-
-  let html = "";
-
-
-  latest.forEach(function(news){
-
-    html += `
-
-      <div
-        class="breaking-item"
-        onclick="openNews('${escapeAttribute(news.id)}')"
-      >
-
-        <span class="breaking-dot"></span>
-
-        ${escapeHtml(news.title)}
-
-      </div>
-
-    `;
-
+    const o=document.createElement('tr');
+    o.innerHTML=`<td class="num">${i+1}</td><td class="nm"></td><td class="att"></td>
+    <td><input type="time" aria-label="Out time"></td>`;
+    o.querySelector('.nm').textContent=p.name||'(no name)';
+    const ot=o.querySelector('input');ot.value=p.outT;
+    ot.oninput=()=>p.outT=ot.value;
+    outBody.appendChild(o);
+    syncOutRow(i);
   });
-
-
-  track.innerHTML =
-    html + html;
-
+  summary();
+}
+function syncOutRow(i){
+  const o=outBody.rows[i];if(!o)return;
+  const p=labour[i];
+  o.querySelector('.att').textContent=p.att;
+  const ot=o.querySelector('input');
+  ot.disabled=p.att==='Absent';
+  if(ot.disabled){ot.value='';p.outT=''}
+}
+function summary(){
+  const c=s=>labour.filter(p=>p.att===s).length;
+  document.getElementById('total').textContent=labour.length;
+  document.getElementById('present').textContent=c('Present');
+  document.getElementById('half').textContent=c('Half Day');
+  document.getElementById('absent').textContent=c('Absent');
+}
+function fillNow(field){
+  const d=new Date(),t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  labour.forEach(p=>{if(p.att!=='Absent')p[field]=t});
+  render();
 }
 
-
-/* =====================================================
-   RENDER NEWS
-===================================================== */
-
-function renderNews(){
-
-  const grid =
-    document.getElementById(
-      "newsGrid"
-    );
-
-
-  const search =
-    document
-      .getElementById(
-        "searchInput"
-      )
-      .value
-      .trim()
-      .toLowerCase();
-
-
-  const filtered =
-    allNews.filter(function(news){
-
-      const categoryMatch =
-        currentCategory === "All" ||
-        news.category ===
-        currentCategory;
-
-
-      const searchText =
-        (
-          (news.title || "") +
-          " " +
-          (news.excerpt || "") +
-          " " +
-          (news.location || "") +
-          " " +
-          (news.category || "")
-        ).toLowerCase();
-
-
-      const searchMatch =
-        !search ||
-        searchText.includes(
-          search
-        );
-
-
-      return (
-        categoryMatch &&
-        searchMatch
-      );
-
-    });
-
-
-  if(!filtered.length){
-
-    grid.innerHTML = `
-      <div class="empty">
-        No news found.
-      </div>
-    `;
-
-    return;
-
-  }
-
-
-  grid.innerHTML =
-    filtered.map(function(news){
-
-      const image =
-        news.image_url ||
-        "https://via.placeholder.com/800x500?text=CIVILLINE";
-
-
-      return `
-
-        <article class="news-card">
-
-
-          <img
-            class="news-image"
-            src="${escapeAttribute(image)}"
-            alt="${escapeAttribute(news.title || "News image")}"
-            loading="lazy"
-            onclick="openNews('${escapeAttribute(news.id)}')"
-            onerror="this.src='https://via.placeholder.com/800x500?text=CIVILLINE'"
-          >
-
-
-          <div class="news-content">
-
-
-            <div class="news-category">
-
-              ${escapeHtml(
-                news.category ||
-                "News"
-              )}
-
-            </div>
-
-
-            <h2
-              class="news-title"
-              onclick="openNews('${escapeAttribute(news.id)}')"
-            >
-
-              ${escapeHtml(
-                news.title ||
-                ""
-              )}
-
-            </h2>
-
-
-            <p
-              class="news-excerpt"
-              onclick="openNews('${escapeAttribute(news.id)}')"
-            >
-
-              ${escapeHtml(
-                news.excerpt ||
-                ""
-              )}
-
-            </p>
-
-
-            <div class="news-meta">
-
-              <span>
-
-                ${escapeHtml(
-                  news.location ||
-                  "India"
-                )}
-
-              </span>
-
-
-              <span>
-
-                ${formatDate(
-                  news.created_at
-                )}
-
-              </span>
-
-            </div>
-
-
-            <div class="news-actions">
-
-
-              <button
-                class="read-btn"
-                onclick="openNews('${escapeAttribute(news.id)}')"
-              >
-                Read Full News
-              </button>
-
-
-              <button
-                class="share-btn"
-                onclick="shareNews('${escapeAttribute(news.id)}',event)"
-              >
-                📤 Share
-              </button>
-
-
-            </div>
-
-
-          </div>
-
-        </article>
-
-      `;
-
-    }).join("");
-
-}
-
-
-/* =====================================================
-   CATEGORY
-===================================================== */
-
-function setCategory(
-  category,
-  button
-){
-
-  currentCategory =
-    category;
-
-
-  document
-    .querySelectorAll(
-      ".category-btn"
-    )
-    .forEach(function(btn){
-
-      btn.classList.remove(
-        "active"
-      );
-
-    });
-
-
-  if(button){
-
-    button.classList.add(
-      "active"
-    );
-
-  }
-
-
-  renderNews();
-
-}
-
-
-/* =====================================================
-   SEARCH
-===================================================== */
-
-function filterNews(){
-
-  renderNews();
-
-}
-
-
-/* =====================================================
-   CREATE NEWS URL
-===================================================== */
-
-function getNewsUrl(id){
-
-  const url =
-    new URL(
-      window.location.href
-    );
-
-
-  url.search = "";
-
-  url.hash = "";
-
-
-  url.searchParams.set(
-    "news",
-    id
-  );
-
-
-  return url.toString();
-
-}
-
-
-/* =====================================================
-   SHARE NEWS
-===================================================== */
-
-async function shareNews(
-  id,
-  event
-){
-
-  if(event){
-
-    event.stopPropagation();
-
-  }
-
-
-  const news =
-    allNews.find(function(item){
-
-      return String(
-        item.id
-      ) ===
-      String(id);
-
-    });
-
-
-  if(!news){
-
-    return;
-
-  }
-
-
-  const shareUrl =
-    getNewsUrl(
-      news.id
-    );
-
-
-  /* Actual news title */
-
-  const title =
-    news.title ||
-    "CIVILLINE News";
-
-
-  /* News description */
-
-  const description =
-    news.excerpt ||
-    news.content ||
-    "Read the latest news on CIVILLINE.";
-
-
-  const shareData = {
-
-    title:
-      title,
-
-    text:
-      title +
-      "\n\n" +
-      description +
-      "\n\nCIVILLINE",
-
-    url:
-      shareUrl
-
-  };
-
-
-  /*
-    Android / iPhone native
-    share menu.
-  */
-
-  if(
-    navigator.share
-  ){
-
-    try{
-
-      await navigator.share(
-        shareData
-      );
-
-      return;
-
-    }
-    catch(error){
-
-      if(
-        error &&
-        error.name ===
-        "AbortError"
-      ){
-
-        return;
-
-      }
-
-    }
-
-  }
-
-
-  /*
-    Browser fallback.
-  */
-
-  copyToClipboard(
-    shareUrl,
-    "News link copied!"
-  );
-
-}
-
-
-/* =====================================================
-   SHARE CURRENT NEWS
-===================================================== */
-
-async function shareCurrentNews(){
-
-  if(!currentNews){
-
-    return;
-
-  }
-
-
-  await shareNews(
-    currentNews.id
-  );
-
-}
-
-
-/* =====================================================
-   COPY CURRENT NEWS LINK
-===================================================== */
-
-function copyCurrentNewsLink(){
-
-  if(!currentNews){
-
-    return;
-
-  }
-
-
-  const url =
-    getNewsUrl(
-      currentNews.id
-    );
-
-
-  copyToClipboard(
-    url,
-    "News link copied!"
-  );
-
-}
-
-
-/* =====================================================
-   COPY LINK
-===================================================== */
-
-async function copyToClipboard(
-  text,
-  message
-){
-
-  try{
-
-    await navigator.clipboard.writeText(
-      text
-    );
-
-
-    alert(
-      message ||
-      "Link copied!"
-    );
-
-  }
-  catch(error){
-
-    const textarea =
-      document.createElement(
-        "textarea"
-      );
-
-
-    textarea.value =
-      text;
-
-
-    textarea.style.position =
-      "fixed";
-
-
-    textarea.style.opacity =
-      "0";
-
-
-    document.body.appendChild(
-      textarea
-    );
-
-
-    textarea.select();
-
-
-    document.execCommand(
-      "copy"
-    );
-
-
-    document.body.removeChild(
-      textarea
-    );
-
-
-    alert(
-      message ||
-      "Link copied!"
-    );
-
-  }
-
-}
-
-
-/* =====================================================
-   OPEN NEWS
-===================================================== */
-
-function openNews(id){
-
-  const news =
-    allNews.find(function(item){
-
-      return String(
-        item.id
-      ) ===
-      String(id);
-
-    });
-
-
-  if(!news){
-
-    return;
-
-  }
-
-
-  currentNews =
-    news;
-
-
-  const newUrl =
-    getNewsUrl(
-      news.id
-    );
-
-
-  window.history.pushState(
-    {
-      newsId:news.id
-    },
-    "",
-    newUrl
-  );
-
-
-  showNewsContent(
-    news
-  );
-
-}
-
-
-/* =====================================================
-   SHOW NEWS CONTENT
-===================================================== */
-
-function showNewsContent(
-  news
-){
-
-  const image =
-    news.image_url ||
-    "https://via.placeholder.com/800x500?text=CIVILLINE";
-
-
-  document.getElementById(
-    "modalImage"
-  ).src =
-    image;
-
-
-  document.getElementById(
-    "modalImage"
-  ).onerror =
-    function(){
-
-      this.src =
-        "https://via.placeholder.com/800x500?text=CIVILLINE";
-
+/* Photos: resized to max 1280px, JPEG */
+function setupPhoto(kind){
+  const file=document.getElementById(kind+'File');
+  file.onchange=()=>{
+    const f=file.files[0];if(!f)return;
+    const rd=new FileReader();
+    rd.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const k=Math.min(1,1280/Math.max(img.width,img.height));
+        const cv=document.createElement('canvas');
+        cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
+        cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+        const dataUrl=cv.toDataURL('image/jpeg',0.8);
+        cv.toBlob(b=>{
+          photos[kind]={blob:b,dataUrl};
+          const el=document.getElementById(kind+'Img');el.src=dataUrl;el.classList.add('show');
+          document.getElementById(kind+'Rm').style.display='';
+        },'image/jpeg',0.8);
+      };
+      img.src=rd.result;
     };
-
-
-  document.getElementById(
-    "modalCategory"
-  ).textContent =
-    news.category ||
-    "NEWS";
-
-
-  document.getElementById(
-    "modalTitle"
-  ).textContent =
-    news.title ||
-    "";
-
-
-  document.getElementById(
-    "modalMeta"
-  ).textContent =
-    (
-      news.location ||
-      "India"
-    ) +
-    " • " +
-    formatDate(
-      news.created_at
-    ) +
-    (
-      news.status
-        ? " • " +
-          news.status
-        : ""
-    );
-
-
-  document.getElementById(
-    "modalBody"
-  ).textContent =
-    news.content ||
-    news.excerpt ||
-    "";
-
-
-  const authorityBox =
-    document.getElementById(
-      "authorityBox"
-    );
-
-
-  if(
-    news.authority_response
-  ){
-
-    authorityBox.style.display =
-      "block";
-
-
-    document.getElementById(
-      "modalAuthority"
-    ).textContent =
-      news.authority_response;
-
-  }
-  else{
-
-    authorityBox.style.display =
-      "none";
-
-  }
-
-
-  document.getElementById(
-    "newsModal"
-  ).style.display =
-    "block";
-
-
-  document.body.style.overflow =
-    "hidden";
-
+    rd.readAsDataURL(f);
+  };
+}
+setupPhoto('in');setupPhoto('out');
+function removePhoto(kind){
+  photos[kind]=null;
+  const el=document.getElementById(kind+'Img');el.removeAttribute('src');el.classList.remove('show');
+  document.getElementById(kind+'Rm').style.display='none';
+  document.getElementById(kind+'File').value='';
 }
 
-
-/* =====================================================
-   OPEN SHARED NEWS
-===================================================== */
-
-function openNewsFromURL(){
-
-  const params =
-    new URLSearchParams(
-      window.location.search
-    );
-
-
-  const newsId =
-    params.get(
-      "news"
-    );
-
-
-  if(!newsId){
-
-    return;
-
-  }
-
-
-  const news =
-    allNews.find(function(item){
-
-      return String(
-        item.id
-      ) ===
-      String(newsId);
-
-    });
-
-
-  if(news){
-
-    setTimeout(function(){
-
-      currentNews =
-        news;
-
-
-      showNewsContent(
-        news
-      );
-
-    },300);
-
-  }
-
+function head(title){
+  const v=id=>document.getElementById(id).value.trim()||'-';
+  return ['*SK CONSTRUCTION*',`*${title}*`,`Site: ${v('site')}`,`Date: ${v('date')}`,`Supervisor: ${v('supervisor')}`,''];
 }
-
-
-/* =====================================================
-   CLOSE MODAL
-===================================================== */
-
-function closeModal(){
-
-  document.getElementById(
-    "newsModal"
-  ).style.display =
-    "none";
-
-
-  document.body.style.overflow =
-    "";
-
-
-  const url =
-    new URL(
-      window.location.href
-    );
-
-
-  url.searchParams.delete(
-    "news"
-  );
-
-
-  window.history.pushState(
-    {},
-    "",
-    url.pathname +
-    (
-      url.search
-        ? url.search
-        : ""
-    )
-  );
-
-
-  currentNews =
-    null;
-
+function inReportText(){
+  const note=document.getElementById('message').value.trim();
+  const out=head('LABOUR ATTENDANCE - IN TIME');
+  out.push('No. | Labour | Attendance | In | Remark');
+  labour.forEach((p,i)=>out.push(`${i+1}. ${p.name||'-'} | ${p.att} | ${p.inT||'-'} | ${p.remark||'-'}`));
+  out.push('',`Total: ${labour.length}`,
+    `Present: ${document.getElementById('present').textContent} | Half day: ${document.getElementById('half').textContent} | Absent: ${document.getElementById('absent').textContent}`,
+    `In-time photo: ${photos.in?'attached':'not added'}`);
+  if(note)out.push('',`Note: ${note}`);
+  return out.join('\n');
 }
-
-
-/* =====================================================
-   CLOSE OUTSIDE
-===================================================== */
-
-function closeOutside(
-  event
-){
-
-  if(
-    event.target.id ===
-    "newsModal"
-  ){
-
-    closeModal();
-
-  }
-
+function outReportText(){
+  const note=document.getElementById('message').value.trim();
+  const work=document.getElementById('work').value.trim();
+  const out=head('LABOUR ATTENDANCE - OUT TIME & WORK REPORT');
+  out.push('No. | Labour | Out');
+  labour.forEach((p,i)=>out.push(`${i+1}. ${p.name||'-'} | ${p.att==='Absent'?'Absent':(p.outT||'-')}`));
+  out.push('','*WORK DONE*',work||'-','',`Out-time photo: ${photos.out?'attached':'not added'}`);
+  if(note)out.push('',`Note: ${note}`);
+  return out.join('\n');
 }
-
-
-/* =====================================================
-   BROWSER BACK
-===================================================== */
-
-window.addEventListener(
-  "popstate",
-  function(){
-
-    const params =
-      new URLSearchParams(
-        window.location.search
-      );
-
-
-    const id =
-      params.get(
-        "news"
-      );
-
-
-    if(id){
-
-      const news =
-        allNews.find(function(item){
-
-          return String(
-            item.id
-          ) ===
-          String(id);
-
-        });
-
-
-      if(news){
-
-        currentNews =
-          news;
-
-
-        showNewsContent(
-          news
-        );
-
-      }
-
-    }
-    else{
-
-      document.getElementById(
-        "newsModal"
-      ).style.display =
-        "none";
-
-
-      document.body.style.overflow =
-        "";
-
-
-      currentNews =
-        null;
-
-    }
-
+async function sendWhatsApp(kind){
+  if(!labour.length){alert('Please add at least one labour row.');return}
+  const text=kind==='in'?inReportText():outReportText();
+  const files=[];
+  if(photos[kind])files.push(new File([photos[kind].blob],kind+'-time.jpg',{type:'image/jpeg'}));
+  if(files.length&&navigator.canShare&&navigator.canShare({files})){
+    try{await navigator.share({text,files});status('Shared. Choose WhatsApp and the contact in the share sheet.');return}
+    catch(e){if(e&&e.name==='AbortError'){status('Share cancelled.');return}}
   }
-);
-
-
-/* =====================================================
-   ESC KEY
-===================================================== */
-
-document.addEventListener(
-  "keydown",
-  function(event){
-
-    if(
-      event.key ===
-      "Escape"
-    ){
-
-      closeModal();
-
-    }
-
-  }
-);
-
-
-/* =====================================================
-   DATE FORMAT
-===================================================== */
-
-function formatDate(
-  date
-){
-
-  if(!date){
-
-    return "";
-
-  }
-
-
-  const d =
-    new Date(date);
-
-
-  return d.toLocaleDateString(
-    "en-IN",
-    {
-      day:"2-digit",
-      month:"short",
-      year:"numeric"
-    }
-  );
-
+  const phone=document.getElementById('phone').value.replace(/\D/g,'');
+  if(phone.length<10){alert('Enter a valid WhatsApp number with country code.');return}
+  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(text),'_blank','noopener');
+  status(files.length?'WhatsApp opened with text only. Please attach the photos manually.':'WhatsApp opened. Review the report and tap Send.');
 }
-
-
-/* =====================================================
-   HTML ESCAPE
-===================================================== */
-
-function escapeHtml(
-  value
-){
-
-  if(
-    value === null ||
-    value === undefined
-  ){
-
-    return "";
-
-  }
-
-
-  return String(value)
-    .replace(
-      /&/g,
-      "&amp;"
-    )
-    .replace(
-      /</g,
-      "&lt;"
-    )
-    .replace(
-      />/g,
-      "&gt;"
-    )
-    .replace(
-      /"/g,
-      "&quot;"
-    )
-    .replace(
-      /'/g,
-      "&#039;"
-    );
-
+async function copyReport(kind){
+  try{await navigator.clipboard.writeText(kind==='in'?inReportText():outReportText());status((kind==='in'?'In-time':'Out-time')+' report copied.')}
+  catch(e){status('Copy not available in this browser. Use Send on WhatsApp instead.')}
 }
-
-
-/* =====================================================
-   ATTRIBUTE ESCAPE
-===================================================== */
-
-function escapeAttribute(
-  value
-){
-
-  return escapeHtml(
-    value
-  );
-
+function clearSheet(){
+  if(!confirm('Clear all labour entries, photos and site details?'))return;
+  labour=[];['site','supervisor','message','work'].forEach(id=>document.getElementById(id).value='');
+  dateInput.value=new Date().toLocaleDateString('en-CA');
+  removePhoto('in');removePhoto('out');
+  addRow();status('Entries cleared.');
 }
-
-
-/* =====================================================
-   SUPABASE REALTIME
-===================================================== */
-
-db
-.channel(
-  "news-realtime"
-)
-.on(
-  "postgres_changes",
-  {
-    event:"*",
-    schema:"public",
-    table:"news"
-  },
-  function(){
-
-    loadNews();
-
-  }
-)
-.subscribe();
-
-
-/* =====================================================
-   INITIAL LOAD
-===================================================== */
-
-loadNews();
-
+addRow();addRow();addRow();
 </script>
-
 </body>
 </html>
