@@ -21,11 +21,11 @@ h2{font-size:16px;margin:0 0 12px}
 button{border:0;border-radius:8px;padding:11px 14px;font-weight:700;font-size:14px;cursor:pointer}
 .primary{background:var(--blue);color:white}.green{background:var(--green);color:white}.light{background:#eaf0f6;color:#20364b}.danger{background:#fff0f0;color:#a32929}
 .tablewrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:850px}
+table{border-collapse:collapse;width:100%;min-width:760px}
 th{background:#eef3f8;color:#405367;text-align:left;font-size:12px;padding:10px}
 td{padding:7px;border-bottom:1px solid var(--line);vertical-align:middle}
 td input{min-width:85px;padding:9px}
-td .name{min-width:140px} td .work{min-width:160px}
+td .name{min-width:150px}
 .num{font-size:13px;color:#667788;text-align:center}
 .note{font-size:12px;color:#68798a;line-height:1.5}
 .summary{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#45586b}
@@ -33,13 +33,13 @@ td .name{min-width:140px} td .work{min-width:160px}
 #status{font-size:13px;color:var(--green);margin-top:8px;min-height:16px}
 @media(max-width:650px){.topgrid{grid-template-columns:1fr 1fr}header h1{font-size:19px}.panel{padding:12px}}
 @media(max-width:390px){.topgrid{grid-template-columns:1fr}}
-@media print{header{background:white;color:black;padding:8px 0}header p{color:#333}body{background:white}.panel{box-shadow:none;border:1px solid #bbb}.actions,.note{display:none}main{margin:0;max-width:none;padding:0}input{border:0;padding:3px}}
+@media print{header{background:white;color:black;padding:8px 0}header p{color:#333}body{background:white}.panel{box-shadow:none;border:1px solid #bbb}.actions,.note{display:none}main{margin:0;max-width:none;padding:0}input,textarea{border:0;padding:3px}}
 </style>
 </head>
 <body>
 <header>
   <h1>SK CONSTRUCTION</h1>
-  <p>Daily Labour Attendance & Work Report</p>
+  <p>Daily Labour Attendance &amp; Work Report</p>
 </header>
 <main>
   <section class="panel">
@@ -93,7 +93,8 @@ td .name{min-width:140px} td .work{min-width:160px}
 const rows = document.getElementById('rows');
 const dateInput = document.getElementById('date');
 dateInput.value = new Date().toLocaleDateString('en-CA');
-function addRow(name='',work=''){
+
+function addRow(name=''){
   const tr=document.createElement('tr');
   tr.innerHTML=`<td class="num"></td>
   <td><input class="name" aria-label="Labour name" placeholder="Labour name"></td>
@@ -103,8 +104,7 @@ function addRow(name='',work=''){
   <td><input aria-label="Remark" placeholder="Remark"></td>
   <td><button class="danger" type="button" aria-label="Remove row">×</button></td>`;
   tr.querySelector('.name').value=name;
-  tr.querySelector('.work').value=work;
-  tr.querySelector('button').addEventListener('click',()=>{tr.remove();renumber()});
+  tr.querySelector('button').addEventListener('click',()=>{tr.remove();renumber();updateSummary()});
   tr.addEventListener('input',updateSummary);
   tr.addEventListener('change',updateSummary);
   rows.appendChild(tr);renumber();updateSummary();
@@ -112,7 +112,7 @@ function addRow(name='',work=''){
 function addFive(){for(let i=0;i<5;i++)addRow()}
 function renumber(){[...rows.rows].forEach((r,i)=>r.cells[0].textContent=i+1)}
 function updateSummary(){
- const all=[...rows.rows], count=s=>all.filter(r=>r.cells[5].querySelector('select').value===s).length;
+ const all=[...rows.rows], count=s=>all.filter(r=>r.cells[4].querySelector('select').value===s).length;
  document.getElementById('total').textContent=all.length;
  document.getElementById('present').textContent=count('Present');
  document.getElementById('half').textContent=count('Half Day');
