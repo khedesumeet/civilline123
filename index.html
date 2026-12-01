@@ -2,38 +2,41 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SK Construction - Labour Attendance</title>
 <style>
-:root{--navy:#17324d;--blue:#1769aa;--bg:#f3f6fa;--line:#dce4ed;--green:#16834a}
+:root{--navy:#17324d;--blue:#1769aa;--bg:#f3f6fa;--card:#fff;--line:#dce4ed;--green:#16834a;--text:#17212b;--mute:#526273;--th:#eef3f8;--inp:#fff;--lt:#eaf0f6;--ltt:#20364b;--dg:#fff0f0;--dgt:#a32929;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--card:#18232f;--line:#2b3a4a;--text:#e8eef4;--mute:#9fb0c1;--th:#213040;--inp:#111b25;--lt:#25384b;--ltt:#d6e3ef;--dg:#3a1f22;--dgt:#ffb3b3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1720;--card:#18232f;--line:#2b3a4a;--text:#e8eef4;--mute:#9fb0c1;--th:#213040;--inp:#111b25;--lt:#25384b;--ltt:#d6e3ef;--dg:#3a1f22;--dgt:#ffb3b3;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#17212b}
-header{background:var(--navy);color:white;padding:20px 16px}
-header h1{font-size:21px;margin:0 0 5px} header p{margin:0;font-size:13px;color:#d6e3ef}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
+header{background:var(--navy);color:#fff;padding:20px 16px}
+header h1{font-size:21px;margin:0 0 5px}header p{margin:0;font-size:13px;color:#d6e3ef}
 main{max-width:1100px;margin:18px auto;padding:0 12px 30px}
-.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:14px;box-shadow:0 2px 8px #19324a0a}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:14px}
 .topgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-label{display:block;font-size:12px;font-weight:700;color:#526273;margin-bottom:6px}
-input,textarea,select{width:100%;padding:11px;border:1px solid #cbd5df;border-radius:8px;font:inherit;font-size:14px;background:white;color:#17212b}
-input:focus,textarea:focus{outline:2px solid #b7d9f5;border-color:var(--blue)}
+label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:6px}
+input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:var(--inp);color:var(--text)}
+input:focus,textarea:focus,select:focus{outline:2px solid #5aa6dd;border-color:var(--blue)}
 h2{font-size:16px;margin:0 0 12px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 button{border:0;border-radius:8px;padding:11px 14px;font-weight:700;font-size:14px;cursor:pointer}
-.primary{background:var(--blue);color:white}.green{background:var(--green);color:white}.light{background:#eaf0f6;color:#20364b}.danger{background:#fff0f0;color:#a32929}
+.primary{background:var(--blue);color:#fff}.green{background:var(--green);color:#fff}.light{background:var(--lt);color:var(--ltt)}.danger{background:var(--dg);color:var(--dgt)}
 .tablewrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:760px}
-th{background:#eef3f8;color:#405367;text-align:left;font-size:12px;padding:10px}
+table{border-collapse:collapse;width:100%;min-width:820px}
+th{background:var(--th);color:var(--mute);text-align:left;font-size:12px;padding:10px}
 td{padding:7px;border-bottom:1px solid var(--line);vertical-align:middle}
-td input{min-width:85px;padding:9px}
-td .name{min-width:150px}
-.num{font-size:13px;color:#667788;text-align:center}
-.note{font-size:12px;color:#68798a;line-height:1.5}
-.summary{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#45586b}
-.summary strong{color:#17212b}
+td input,td select{min-width:85px;padding:9px}
+td .name{min-width:140px}
+.num{font-size:13px;color:var(--mute);text-align:center}
+.note{font-size:12px;color:var(--mute);line-height:1.5}
+.summary{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.summary strong{color:var(--text)}
+#deptsum{margin-top:10px;font-size:13px;color:var(--mute);line-height:1.7}
 #status{font-size:13px;color:var(--green);margin-top:8px;min-height:16px}
 @media(max-width:650px){.topgrid{grid-template-columns:1fr 1fr}header h1{font-size:19px}.panel{padding:12px}}
 @media(max-width:390px){.topgrid{grid-template-columns:1fr}}
-@media print{header{background:white;color:black;padding:8px 0}header p{color:#333}body{background:white}.panel{box-shadow:none;border:1px solid #bbb}.actions,.note{display:none}main{margin:0;max-width:none;padding:0}input,textarea{border:0;padding:3px}}
+@media print{header{background:#fff;color:#000;padding:8px 0}header p{color:#333}body{background:#fff;color:#000}.panel{border:1px solid #bbb}.actions,.note{display:none}main{margin:0;max-width:none;padding:0}input,textarea,select{border:0;padding:3px;color:#000;background:#fff}}
 </style>
 </head>
 <body>
@@ -49,19 +52,34 @@ td .name{min-width:150px}
       <div><label for="supervisor">SUPERVISOR</label><input id="supervisor" placeholder="Supervisor name"></div>
       <div style="grid-column:1/-1"><label for="commonWork">COMMON WORK DONE (FOR ALL LABOUR)</label><textarea id="commonWork" rows="2" placeholder="Describe today's common work / activity"></textarea></div>
     </div>
+    <p class="note">Site, supervisor, labour names and departments are remembered on this phone. Each new day only in/out time, attendance and work quantities reset.</p>
   </section>
 
   <section class="panel">
     <h2>Labour details</h2>
     <div class="tablewrap">
       <table>
-        <thead><tr><th>#</th><th>Labour name</th><th>In time</th><th>Out time</th><th>Attendance</th><th>Remark</th><th></th></tr></thead>
+        <thead><tr><th>#</th><th>Labour name</th><th>Department</th><th>In time</th><th>Out time</th><th>Attendance</th><th>Remark</th><th></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
     <div class="actions">
       <button class="light" type="button" onclick="addRow()">+ Add labour</button>
       <button class="light" type="button" onclick="addFive()">+ Add 5 rows</button>
+    </div>
+    <div id="deptsum"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Work done today (quantities)</h2>
+    <div class="tablewrap">
+      <table style="min-width:640px">
+        <thead><tr><th>#</th><th>Work item</th><th>Quantity</th><th>Unit</th><th>Remark</th><th></th></tr></thead>
+        <tbody id="work"></tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button class="light" type="button" onclick="addWork()">+ Add work item</button>
     </div>
   </section>
 
@@ -74,11 +92,12 @@ td .name{min-width:150px}
     </div>
     <div class="actions">
       <button class="primary" type="button" onclick="copyReport()">Copy report</button>
+      <button class="light" type="button" onclick="newDay()">Start new day</button>
       <button class="light" type="button" onclick="window.print()">Print sheet</button>
-      <button class="danger" type="button" onclick="clearSheet()">Clear all entries</button>
+      <button class="danger" type="button" onclick="clearAll()">Reset everything</button>
     </div>
     <div id="status" aria-live="polite"></div>
-    <p class="note">Privacy: this page does not save attendance entries or send them to a server. WhatsApp opens with the report text prepared; review it and tap Send in WhatsApp. The phone number is editable.</p>
+    <p class="note">Data is stored only in this browser on this device and is never sent to a server. WhatsApp opens with the report text ready; review it and tap Send.</p>
   </section>
   <section class="panel">
     <div class="summary">
@@ -89,70 +108,135 @@ td .name{min-width:150px}
     </div>
   </section>
 </main>
+<datalist id="depts"><option>Mason</option><option>Helper</option><option>Bar Bender</option><option>Shuttering</option><option>Concrete</option><option>Bekdar</option><option>Mistri</option><option>Other</option></datalist>
+<datalist id="items"><option>Concrete</option><option>Shuttering</option><option>Steel</option><option>Excavation</option><option>Brickwork</option><option>Plaster</option></datalist>
 <script>
-const rows = document.getElementById('rows');
-const dateInput = document.getElementById('date');
-dateInput.value = new Date().toLocaleDateString('en-CA');
+const KEY='skc_attendance_v2';
+const $=id=>document.getElementById(id);
+const rows=$('rows'), work=$('work');
+const today=()=>new Date().toLocaleDateString('en-CA');
+const UNITS=['cum','sqm','MT','rmt','nos','kg'];
+const DEF_WORK=[['Concrete','cum'],['Shuttering','sqm'],['Steel','MT']];
+let loading=true;
 
-function addRow(name=''){
+function addRow(d={}){
   const tr=document.createElement('tr');
   tr.innerHTML=`<td class="num"></td>
   <td><input class="name" aria-label="Labour name" placeholder="Labour name"></td>
-  <td><input type="time" aria-label="In time"></td>
-  <td><input type="time" aria-label="Out time"></td>
-  <td><select aria-label="Attendance"><option>Present</option><option>Half Day</option><option>Absent</option></select></td>
-  <td><input aria-label="Remark" placeholder="Remark"></td>
+  <td><input class="dept" list="depts" aria-label="Department" placeholder="Department"></td>
+  <td><input class="tin" type="time" aria-label="In time"></td>
+  <td><input class="tout" type="time" aria-label="Out time"></td>
+  <td><select class="att" aria-label="Attendance"><option>Present</option><option>Half Day</option><option>Absent</option></select></td>
+  <td><input class="rem" aria-label="Remark" placeholder="Remark"></td>
   <td><button class="danger" type="button" aria-label="Remove row">×</button></td>`;
-  tr.querySelector('.name').value=name;
-  tr.querySelector('button').addEventListener('click',()=>{tr.remove();renumber();updateSummary()});
-  tr.addEventListener('input',updateSummary);
-  tr.addEventListener('change',updateSummary);
-  rows.appendChild(tr);renumber();updateSummary();
+  tr.querySelector('.name').value=d.n||'';
+  tr.querySelector('.dept').value=d.d||'';
+  tr.querySelector('.tin').value=d.i||'';
+  tr.querySelector('.tout').value=d.o||'';
+  tr.querySelector('.att').value=d.a||'Present';
+  tr.querySelector('.rem').value=d.r||'';
+  tr.querySelector('button').addEventListener('click',()=>{tr.remove();renumber();refresh()});
+  rows.appendChild(tr);renumber();refresh();
 }
 function addFive(){for(let i=0;i<5;i++)addRow()}
-function renumber(){[...rows.rows].forEach((r,i)=>r.cells[0].textContent=i+1)}
-function updateSummary(){
- const all=[...rows.rows], count=s=>all.filter(r=>r.cells[4].querySelector('select').value===s).length;
- document.getElementById('total').textContent=all.length;
- document.getElementById('present').textContent=count('Present');
- document.getElementById('half').textContent=count('Half Day');
- document.getElementById('absent').textContent=count('Absent');
+function addWork(d={}){
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td class="num"></td>
+  <td><input class="witem" list="items" aria-label="Work item" placeholder="Work item"></td>
+  <td><input class="wqty" type="number" step="any" min="0" inputmode="decimal" aria-label="Quantity" placeholder="0"></td>
+  <td><select class="wunit" aria-label="Unit">${UNITS.map(u=>`<option>${u}</option>`).join('')}</select></td>
+  <td><input class="wrem" aria-label="Remark" placeholder="Remark"></td>
+  <td><button class="danger" type="button" aria-label="Remove item">×</button></td>`;
+  tr.querySelector('.witem').value=d.t||'';
+  tr.querySelector('.wqty').value=d.q||'';
+  tr.querySelector('.wunit').value=d.u||'cum';
+  tr.querySelector('.wrem').value=d.r||'';
+  tr.querySelector('button').addEventListener('click',()=>{tr.remove();renumber();refresh()});
+  work.appendChild(tr);renumber();refresh();
 }
+function renumber(){[...rows.rows].forEach((r,i)=>r.cells[0].textContent=i+1);[...work.rows].forEach((r,i)=>r.cells[0].textContent=i+1)}
+const rowData=()=>[...rows.rows].map(r=>({n:r.querySelector('.name').value.trim(),d:r.querySelector('.dept').value.trim(),i:r.querySelector('.tin').value,o:r.querySelector('.tout').value,a:r.querySelector('.att').value,r:r.querySelector('.rem').value.trim()}));
+const workData=()=>[...work.rows].map(r=>({t:r.querySelector('.witem').value.trim(),q:r.querySelector('.wqty').value,u:r.querySelector('.wunit').value,r:r.querySelector('.wrem').value.trim()}));
+
+function deptStats(){
+  const m={};
+  rowData().forEach(x=>{const k=x.d||'No dept';m[k]=m[k]||{P:0,H:0,A:0};m[k][x.a==='Present'?'P':x.a==='Half Day'?'H':'A']++});
+  return m;
+}
+function refresh(){
+  if(loading)return;
+  const all=rowData(),c=s=>all.filter(x=>x.a===s).length;
+  $('total').textContent=all.length;$('present').textContent=c('Present');
+  $('half').textContent=c('Half Day');$('absent').textContent=c('Absent');
+  const m=deptStats();
+  $('deptsum').innerHTML=Object.keys(m).length?'<strong>Department-wise:</strong> '+Object.entries(m).map(([k,v])=>`${esc(k)}: P ${v.P} · H ${v.H} · A ${v.A}`).join(' &nbsp;|&nbsp; '):'';
+  save();
+}
+const esc=s=>s.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify({site:$('site').value,supervisor:$('supervisor').value,phone:$('phone').value,date:$('date').value,commonWork:$('commonWork').value,rows:rowData(),work:workData()}))}catch(e){}
+}
+function load(){
+  let s=null;
+  try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  $('date').value=today();
+  if(!s){$('site').value='Retaining wall, Phaltan';$('supervisor').value='Wasim Akram';DEF_WORK.forEach(w=>addWork({t:w[0],u:w[1]}));['Wasim','Suraj','Sonu','Rajesh','Manish'].forEach(n=>addRow({n}));return}
+  $('site').value=s.site||'Retaining wall, Phaltan';$('supervisor').value=s.supervisor||'Wasim Akram';
+  if(s.phone)$('phone').value=s.phone;
+  const same=s.date===today();
+  if(same){$('commonWork').value=s.commonWork||''}
+  (s.rows||[]).forEach(x=>addRow(same?x:{n:x.n,d:x.d}));
+  if(!rows.rows.length)addRow();
+  const w=(s.work&&s.work.length)?s.work:DEF_WORK.map(a=>({t:a[0],u:a[1]}));
+  w.forEach(x=>addWork(same?x:{t:x.t,u:x.u}));
+}
+function newDay(){
+  if(!confirm('Start a new day? In/out time, attendance, remarks and quantities will be cleared. Names and departments stay.'))return;
+  loading=true;
+  const r=rowData(),w=workData();
+  rows.innerHTML='';work.innerHTML='';
+  r.forEach(x=>addRow({n:x.n,d:x.d}));w.forEach(x=>addWork({t:x.t,u:x.u}));
+  $('commonWork').value='';$('message').value='';$('date').value=today();
+  loading=false;refresh();$('status').textContent='New day ready.';
+}
+function clearAll(){
+  if(!confirm('Reset everything, including saved labour names and site details?'))return;
+  try{localStorage.removeItem(KEY)}catch(e){}
+  loading=true;rows.innerHTML='';work.innerHTML='';
+  ['site','supervisor','commonWork','message'].forEach(id=>$(id).value='');
+  $('date').value=today();
+  DEF_WORK.forEach(w=>addWork({t:w[0],u:w[1]}));addRow();
+  loading=false;refresh();$('status').textContent='All cleared.';
+}
+
 function reportText(){
- const site=document.getElementById('site').value.trim()||'-';
- const date=document.getElementById('date').value||'-';
- const supervisor=document.getElementById('supervisor').value.trim()||'-';
- const commonWork=document.getElementById('commonWork').value.trim()||'-';
- const note=document.getElementById('message').value.trim();
- let out=['*SK CONSTRUCTION*','*DAILY LABOUR ATTENDANCE & WORK REPORT*',`Site: ${site}`,`Date: ${date}`,`Supervisor: ${supervisor}`,`Common work done: ${commonWork}`,'','No. | Labour | In | Out | Attendance | Remark'];
- [...rows.rows].forEach((r,i)=>{
-  const v=[r.cells[1].querySelector('input').value,r.cells[2].querySelector('input').value,r.cells[3].querySelector('input').value,r.cells[4].querySelector('select').value,r.cells[5].querySelector('input').value];
-  out.push(`${i+1}. ${v[0]||'-'} | ${v[1]||'-'} | ${v[2]||'-'} | ${v[3]} | ${v[4]||'-'}`);
- });
- out.push('',`Total: ${rows.rows.length}`,`Present: ${document.getElementById('present').textContent} | Half day: ${document.getElementById('half').textContent} | Absent: ${document.getElementById('absent').textContent}`);
- if(note)out.push('',`Note: ${note}`);
- return out.join('\n');
+  const g=id=>$(id).value.trim()||'-';
+  const out=['*SK CONSTRUCTION*','*DAILY LABOUR ATTENDANCE & WORK REPORT*',`Site: ${g('site')}`,`Date: ${g('date')}`,`Supervisor: ${g('supervisor')}`,`Common work done: ${g('commonWork')}`,'','*LABOUR*'];
+  rowData().forEach((x,i)=>out.push(`${i+1}. ${x.n||'-'} (${x.d||'-'}) | ${x.i||'-'} to ${x.o||'-'} | ${x.a}${x.r?' | '+x.r:''}`));
+  out.push('',`Total: ${rows.rows.length} | Present: ${$('present').textContent} | Half day: ${$('half').textContent} | Absent: ${$('absent').textContent}`);
+  const m=deptStats();
+  if(Object.keys(m).length){out.push('','*DEPARTMENT-WISE*');Object.entries(m).forEach(([k,v])=>out.push(`${k}: Present ${v.P}, Half ${v.H}, Absent ${v.A}`))}
+  const w=workData().filter(x=>x.t||x.q);
+  if(w.length){out.push('','*WORK DONE*');w.forEach((x,i)=>out.push(`${i+1}. ${x.t||'-'}: ${x.q||'0'} ${x.u}${x.r?' ('+x.r+')':''}`))}
+  const note=$('message').value.trim();
+  if(note)out.push('',`Note: ${note}`);
+  return out.join('\n');
 }
 function sendWhatsApp(){
- if(!rows.rows.length){alert('Please add at least one labour row.');return}
- const phone=document.getElementById('phone').value.replace(/\D/g,'');
- if(phone.length<10){alert('Enter a valid WhatsApp number with country code.');return}
- const url='https://wa.me/'+phone+'?text='+encodeURIComponent(reportText());
- window.open(url,'_blank','noopener');
- document.getElementById('status').textContent='WhatsApp opened. Review the report and tap Send.';
+  if(!rows.rows.length){alert('Please add at least one labour row.');return}
+  const phone=$('phone').value.replace(/\D/g,'');
+  if(phone.length<10){alert('Enter a valid WhatsApp number with country code.');return}
+  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(reportText()),'_blank','noopener');
+  $('status').textContent='WhatsApp opened. Review the report and tap Send.';
 }
 async function copyReport(){
- try{await navigator.clipboard.writeText(reportText());document.getElementById('status').textContent='Report copied.'}
- catch(e){document.getElementById('status').textContent='Copy not available in this browser. Use Send on WhatsApp instead.'}
+  try{await navigator.clipboard.writeText(reportText());$('status').textContent='Report copied.'}
+  catch(e){$('status').textContent='Copy not available in this browser. Use Send on WhatsApp instead.'}
 }
-function clearSheet(){
- if(!confirm('Clear all labour entries and site details?'))return;
- rows.innerHTML='';
- ['site','supervisor','commonWork','message'].forEach(id=>document.getElementById(id).value='');
- document.getElementById('date').value=new Date().toLocaleDateString('en-CA');
- addRow();document.getElementById('status').textContent='Entries cleared.';
-}
-addRow();addRow();addRow();
+document.addEventListener('input',refresh);
+document.addEventListener('change',refresh);
+load();loading=false;refresh();
 </script>
 </body>
 </html>
